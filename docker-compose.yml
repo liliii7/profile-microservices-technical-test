@@ -1,0 +1,47 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: profile-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+
+  profile-command:
+    build:
+      context: ./profile-command
+    container_name: profile-command
+    ports:
+      - "4001:4001"
+    environment:
+      PORT: 4001
+      MONGODB_URI: mongodb://mongodb:27017/profiledb
+      JWT_SECRET: profile-ms-jwt-secret-2026-dev
+      API_KEY: lidia-api-key
+      API_SECRET: LQM-1501-2005-H
+      TLS_KEY_PATH: ./certs/server.key
+      TLS_CERT_PATH: ./certs/server.cert
+      NODE_ENV: development
+    depends_on:
+      - mongodb
+
+  profile-query:
+    build:
+      context: ./profile-query
+    container_name: profile-query
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      JWT_SECRET: profile-ms-jwt-secret-2026-dev
+      API_KEY: lidia-api-key
+      API_SECRET: LQM-1501-2005-H
+      PROFILE_COMMAND_SERVICE_URL: https://profile-command:4001
+      TLS_KEY_PATH: ./certs/server.key
+      TLS_CERT_PATH: ./certs/server.cert
+      NODE_ENV: development
+    depends_on:
+      - profile-command
+
+volumes:
+  mongodb_data:

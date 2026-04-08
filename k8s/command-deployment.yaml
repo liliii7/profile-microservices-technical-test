@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: profile-command-service
+  namespace: profile-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: profile-command-service
+  template:
+    metadata:
+      labels:
+        app: profile-command-service
+    spec:
+      containers:
+        - name: profile-command-service
+          image: profile-command-service:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 4001
+          env:
+            - name: PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: profile-config
+                  key: COMMAND_PORT
+            - name: NODE_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: profile-config
+                  key: NODE_ENV
+            - name: MONGODB_URI
+              valueFrom:
+                configMapKeyRef:
+                  name: profile-config
+                  key: MONGODB_URI
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: profile-secrets
+                  key: JWT_SECRET
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: profile-secrets
+                  key: API_KEY
+            - name: API_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: profile-secrets
+                  key: API_SECRET

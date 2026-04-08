@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.*
+.DS_Store
+
+*.pem
+certs/*.key
+certs/*.cert
+profile-command/certs/*.key
+profile-command/certs/*.cert
+profile-query/certs/*.key
+profile-query/certs/*.cert
+
+k8s/secret.yaml
